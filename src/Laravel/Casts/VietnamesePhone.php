@@ -20,7 +20,7 @@ use VietnamToolkit\Phone\PhoneNumber;
  * Values that are not valid mobile numbers are stored unchanged, so validate
  * input first; the cast never throws or silently drops data.
  *
- * @implements CastsAttributes<string|null, string|null>
+ * @implements CastsAttributes<string|null, mixed>
  */
 final class VietnamesePhone implements CastsAttributes
 {

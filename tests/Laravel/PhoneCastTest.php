@@ -63,7 +63,7 @@ final class PhoneCastTest extends TestCase
     {
         $id = Contact::query()->create(['phone' => '84 98 123 4567'])->getKey();
 
-        $fresh = Contact::query()->findOrFail($id);
+        $fresh = Contact::query()->whereKey($id)->firstOrFail();
 
         self::assertSame('0981234567', $fresh->phone);
         self::assertSame(1, Contact::query()->where('phone', '0981234567')->count());
