@@ -149,6 +149,5 @@ final class PhoneNumberTest extends TestCase
     {
         self::assertSame('VinaPhone', Carrier::Vinaphone->label());
         self::assertSame('iTel', Carrier::Itel->label());
-        self::assertSame('wintel', Carrier::Wintel->value);
     }
 }

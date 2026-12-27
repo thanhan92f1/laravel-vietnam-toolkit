@@ -39,6 +39,13 @@ jobs:
       - name: Install dependencies
         run: |
           composer require --dev --no-update "orchestra/testbench:${{ matrix.testbench }}"
+          if [ "${{ matrix.laravel }}" = "11" ]; then
+            # Laravel 11 is past its security-fix window; every 11.x release now
+            # carries a Packagist advisory. Allow it for testing only.
+            jq '.config.audit["block-insecure"] = false | .config.policy.advisories.block = false' composer.json > composer.tmp
+            mv composer.tmp composer.json
+            export COMPOSER_NO_SECURITY_BLOCKING=1
+          fi
           composer update --prefer-dist --no-interaction --no-progress
 
       - name: PHPUnit
@@ -64,6 +71,7 @@ jobs:
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
       - name: PHP_CodeSniffer (PSR-12)
+        if: success() || failure()
         run: vendor/bin/phpcs
 
   gitleaks:

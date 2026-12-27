@@ -133,7 +133,7 @@ final class NumberToWords
         $words = [];
         $saidHundreds = $full || $hundreds > 0;
         if ($saidHundreds) {
-            $words[] = self::DIGITS[$hundreds];
+            $words[] = self::word($hundreds);
             $words[] = 'trăm';
         }
 
@@ -142,7 +142,7 @@ final class NumberToWords
                 if ($saidHundreds) {
                     $words[] = $options->zeroTens;
                 }
-                $words[] = self::DIGITS[$units];
+                $words[] = self::word($units);
             }
 
             return implode(' ', $words);
@@ -151,7 +151,7 @@ final class NumberToWords
         if ($tens === 1) {
             $words[] = 'mười';
         } else {
-            $words[] = self::DIGITS[$tens];
+            $words[] = self::word($tens);
             $words[] = 'mươi';
         }
 
@@ -161,9 +161,14 @@ final class NumberToWords
             $units === 4 && $tens >= 2 && $options->tu => 'tư',
             $units === 5 && $tens === 1 => 'lăm',
             $units === 5 => $options->lam,
-            default => self::DIGITS[$units],
+            default => self::word($units),
         };
 
         return implode(' ', array_filter($words, static fn (?string $w): bool => $w !== null));
+    }
+
+    private static function word(int $digit): string
+    {
+        return self::DIGITS[$digit] ?? throw new \LogicException("Not a digit: {$digit}");
     }
 }
