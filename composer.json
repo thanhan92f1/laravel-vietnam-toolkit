@@ -39,6 +39,13 @@
     "analyse": "phpstan analyse --memory-limit=1G",
     "lint": "phpcs"
   },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "VietnamToolkit\\Laravel\\VietnamToolkitServiceProvider"
+      ]
+    }
+  },
   "config": {
     "sort-packages": true
   },
